@@ -23,8 +23,8 @@ CI compares what should exist (every recipe × Python version × architecture) a
 Cloudsmith index of every repo in `cloudsmith_repos`, and builds only what is missing from
 any of them. A wheel that PyPI already ships is never built, even with **force**: a second copy
 with the same filename has different hashes, which breaks hash-pinned installs. Each built wheel is pushed to every repo. Pull requests build the missing wheels
-as a check; pushes to `master` build and upload them. Nothing else triggers a build, so
-every task below is a one-line change.
+as a check; pushes to `master` build and upload them. A manual run from the Actions tab does the
+same, and nothing else triggers a build, so every task below is a one-line change.
 
 ### Add or change a Python version
 
@@ -69,6 +69,13 @@ test: borg --version    # optional: run against each built wheel
 
 Run the workflow manually from the Actions tab with **force** ticked.
 Wheels that PyPI ships are still skipped.
+
+## Diagrams
+
+How the planner decides what to build, how CI runs and how config reaches the index are
+drawn in [docs/diagrams.md](docs/diagrams.md), with the source line behind every arrow.
+
+![Flowchart of the planner's decisions: skip anything PyPI ships, build everything else when force is ticked, otherwise build only what is missing from a Cloudsmith repo.](docs/diagrams/what-gets-built.svg)
 
 ## Working out what a recipe needs
 

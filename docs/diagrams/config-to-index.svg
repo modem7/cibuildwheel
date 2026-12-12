@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dataflow-wheels-title dataflow-wheels-desc" id="dataflow-root">
+        <title id="dataflow-wheels-title">Config to index</title>
+        <desc id="dataflow-wheels-desc">Data flow from the recipes and build.yaml through the planner, which compares them with the PyPI and Cloudsmith indexes, to the CI runner that builds wheels and deploys them to the Cloudsmith repos.</desc>
+        <defs>
+      <style>#dataflow-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #dataflow-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #dataflow-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#dataflow-root .diagram-container { overflow-x: visible; }
+}</style>
+          <pattern id="dataflow-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="0.8" fill="#2d3142" fill-opacity="0.10"/></pattern>
+          <marker id="dataflow-arr-muted" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4f5d75"/></marker>
+          <marker id="dataflow-arr-accent" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#bf4520"/></marker>
+          <marker id="dataflow-arr-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="960" height="600" fill="#f5f5f5"/>
+        <rect width="960" height="600" fill="url(#dataflow-dots)"/>
+        <rect x="0" y="48" width="960" height="104" fill="#2d3142" fill-opacity="0.018"/>
+        <rect x="0" y="256" width="960" height="104" fill="#2d3142" fill-opacity="0.018"/>
+        <line x1="0" y1="48" x2="960" y2="48" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <line x1="0" y1="152" x2="960" y2="152" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <line x1="0" y1="256" x2="960" y2="256" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <line x1="0" y1="360" x2="960" y2="360" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <line x1="0" y1="464" x2="960" y2="464" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <line x1="140" y1="48" x2="140" y2="464" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.12"/>
+        <rect x="199" y="8" width="32" height="16" rx="8" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="215" y="19.5" fill="#2d3142" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">01</text>
+        <text x="215" y="38" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CONFIG</text>
+        <rect x="349" y="8" width="32" height="16" rx="8" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="365" y="19.5" fill="#2d3142" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">02</text>
+        <text x="365" y="38" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">RESOLVE</text>
+        <rect x="499" y="8" width="32" height="16" rx="8" fill="#bf4520" fill-opacity="0.20"/>
+        <text x="515" y="19.5" fill="#bf4520" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">03</text>
+        <text x="515" y="38" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">COMPARE</text>
+        <rect x="649" y="8" width="32" height="16" rx="8" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="665" y="19.5" fill="#2d3142" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">04</text>
+        <text x="665" y="38" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">BUILD</text>
+        <rect x="799" y="8" width="32" height="16" rx="8" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="815" y="19.5" fill="#2d3142" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">05</text>
+        <text x="815" y="38" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PUBLISH</text>
+        <text x="70" y="96.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">REPO</text>
+        <text x="70" y="108.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CONFIG</text>
+        <text x="70" y="200.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PLANNER</text>
+        <text x="70" y="212.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">SCRIPT</text>
+        <text x="70" y="304.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PYPI +</text>
+        <text x="70" y="316.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CLOUDSMITH</text>
+        <text x="70" y="408.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">CI</text>
+        <text x="70" y="420.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">RUNNER</text>
+
+        <!-- Arrows. Evidence cited in docs/diagrams.md -->
+        <!-- recipes to Resolve: load_recipes then resolve_versions, wheels.py:230 -->
+        <path d="M215,136 V204 Q215,212 223,212 H305" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <!-- build.yaml to Plan: config["python"], ["archs"] used in plan(), wheels.py:176-191; cmd_plan :229 -->
+        <path d="M425,100 H507 Q515,100 515,108 V168" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <!-- Resolve to Plan: resolved recipes passed to plan(), wheels.py:230-234 -->
+        <line x1="425" y1="204" x2="455" y2="204" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <!-- Registries to Plan (focal): published_everywhere :232, pypi_wheels :233 -->
+        <line x1="515" y1="272" x2="515" y2="240" stroke="#bf4520" stroke-width="1.2" marker-end="url(#dataflow-arr-accent)"/>
+        <!-- Plan to Build: jobs matrix output, wheels.py:240-244; ci.yaml:35-41 -->
+        <path d="M575,204 H657 Q665,204 665,212 V376" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <!-- Build to Deploy: upload-artifact ci.yaml:56-60, download-artifact :68-72 -->
+        <line x1="725" y1="412" x2="755" y2="412" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <!-- Deploy to Cloudsmith repos: cloudsmith push, ci.yaml:80-85; repos build.yaml:17-19 -->
+        <line x1="815" y1="376" x2="815" y2="344" stroke="#2e5aa8" stroke-width="1" marker-end="url(#dataflow-arr-link)"/>
+        <!-- focal label -->
+        <rect x="523" y="249" width="62" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="554" y="258" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WHEEL LISTS</text>
+
+        <rect x="155" y="64" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="159" y="68" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="170" y="75.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CFG</text>
+        <text x="215" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">recipes/</text>
+        <text x="215" y="113" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">version · apk</text>
+        <text x="215" y="127" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">recipe.yaml</text>
+        <rect x="305" y="64" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="309" y="68" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="320" y="75.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CFG</text>
+        <text x="365" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">build.yaml</text>
+        <text x="365" y="113" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pythons · archs</text>
+        <text x="365" y="127" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">build.yaml:7-19</text>
+        <rect x="305" y="168" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="309" y="172" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="320" y="179.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLN</text>
+        <text x="365" y="202" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Resolve</text>
+        <text x="365" y="217" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">newest allowed</text>
+        <text x="365" y="231" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">wheels.py:89</text>
+        <rect x="455" y="168" width="120" height="72" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.07"/>
+        <rect x="459" y="172" width="22" height="10" rx="3" fill="#bf4520" fill-opacity="0.20"/>
+        <text x="470" y="179.5" fill="#bf4520" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLN</text>
+        <text x="515" y="202" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Plan missing</text>
+        <text x="515" y="217" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">recipe×python×arch</text>
+        <text x="515" y="231" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">wheels.py:166</text>
+        <rect x="455" y="272" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="459" y="276" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="470" y="283.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="515" y="306" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Registries</text>
+        <text x="515" y="321" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PyPI · Cloudsmith</text>
+        <text x="515" y="335" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">wheels.py:138-148</text>
+        <rect x="755" y="272" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="759" y="276" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="770" y="283.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="815" y="306" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloudsmith</text>
+        <text x="815" y="321" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">each repo listed</text>
+        <text x="815" y="335" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">build.yaml:17-19</text>
+        <rect x="605" y="376" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="609" y="380" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="620" y="387.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN</text>
+        <text x="665" y="410" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build wheels</text>
+        <text x="665" y="425" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cibuildwheel</text>
+        <text x="665" y="439" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ci.yaml:35-60</text>
+        <rect x="755" y="376" width="120" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.45"/>
+        <rect x="759" y="380" width="22" height="10" rx="3" fill="#2d3142" fill-opacity="0.12"/>
+        <text x="770" y="387.5" fill="#2d3142" font-size="6.5" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN</text>
+        <text x="815" y="410" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Deploy</text>
+        <text x="815" y="425" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cloudsmith push</text>
+        <text x="815" y="439" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ci.yaml:62-85</text>
+
+        <line x1="40" y1="480" x2="920" y2="480" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="498" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">FLOW</text>
+        <line x1="144" y1="495" x2="176" y2="495" stroke="#4f5d75" stroke-width="1" marker-end="url(#dataflow-arr-muted)"/>
+        <text x="184" y="498" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Hand-off</text>
+        <line x1="288" y1="495" x2="320" y2="495" stroke="#bf4520" stroke-width="1.2" marker-end="url(#dataflow-arr-accent)"/>
+        <text x="328" y="498" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal: what exists already</text>
+        <line x1="528" y1="495" x2="560" y2="495" stroke="#2e5aa8" stroke-width="1" marker-end="url(#dataflow-arr-link)"/>
+        <text x="568" y="498" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Published to index</text>
+      </svg>
