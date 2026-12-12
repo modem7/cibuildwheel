@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-ci-title process-ci-desc" id="process-root">
+        <title id="process-ci-title">CI pipeline</title>
+        <desc id="process-ci-desc">Three triggers feed a plan job, which feeds a build matrix and then a deploy job that pushes wheels to every Cloudsmith repo; pull requests stop after the build.</desc>
+        <defs>
+      <style>#process-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #process-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #process-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#process-root .diagram-container { overflow-x: visible; }
+}</style>
+          <pattern id="process-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/></pattern>
+          <marker id="process-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="process-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#process-dots)" opacity="0.55"/>
+
+        <!-- Column headers -->
+        <text x="120" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">TRIGGER</text>
+        <text x="340" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">PLAN</text>
+        <text x="560" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">BUILD</text>
+        <text x="780" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.18em">DEPLOY</text>
+
+        <!-- Arrows. Evidence: .github/workflows/ci.yaml -->
+        <!-- Triggers to plan: on push/pull_request/workflow_dispatch, ci.yaml:2-11; plan job :16 -->
+        <path d="M200,154 H222 Q230,154 230,162 V230" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+        <path d="M200,306 H222 Q230,306 230,298 V230" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+        <line x1="200" y1="230" x2="230" y2="230" stroke="#4f5d75" stroke-width="1.2"/>
+        <line x1="230" y1="230" x2="260" y2="230" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#process-arrow)"/>
+        <!-- Plan to build: needs plan, if has_work, matrix from plan output, ci.yaml:37-41 -->
+        <line x1="420" y1="230" x2="480" y2="230" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#process-arrow)"/>
+        <!-- Plan to deploy: needs [plan, build], cloudsmith_repos output, ci.yaml:21,64,79 -->
+        <path d="M340,206 V184 Q340,176 348,176 H772 Q780,176 780,184 V206" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#process-arrow)"/>
+        <!-- Build to deploy: upload-artifact :56-60, download-artifact :68-72 -->
+        <line x1="640" y1="230" x2="700" y2="230" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#process-arrow)"/>
+        <!-- Deploy to Cloudsmith: loop over repos and wheels, cloudsmith push - -republish, ci.yaml:80-85 -->
+        <line x1="780" y1="254" x2="780" y2="330" stroke="#bf4520" stroke-width="1.4" marker-end="url(#process-arrow-accent)"/>
+
+        <!-- Arrow labels -->
+        <rect x="426" y="212" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="450" y="221" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">HAS WORK</text>
+        <rect x="650" y="212" width="40" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="670" y="221" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">WHEELS</text>
+        <rect x="530" y="170" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="560" y="179" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">REPO LIST</text>
+        <rect x="788" y="286" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="824" y="295" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PUSH PER REPO</text>
+
+        <!-- Nodes -->
+        <rect x="40" y="130" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="150" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Push to master</text>
+        <text x="120" y="164" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">builds and uploads</text>
+        <rect x="40" y="206" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pull request</text>
+        <text x="120" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">build check only</text>
+        <rect x="40" y="282" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="302" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Manual run</text>
+        <text x="120" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">optional force</text>
+        <rect x="260" y="206" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="340" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Plan job</text>
+        <text x="340" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pytest · wheels.py plan</text>
+        <rect x="480" y="206" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="560" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build matrix</text>
+        <text x="560" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">recipe × arch jobs</text>
+        <rect x="700" y="206" width="160" height="48" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="780" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Deploy</text>
+        <text x="780" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">master · owner modem7</text>
+        <rect x="700" y="330" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="780" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cloudsmith repos</text>
+        <text x="780" y="364" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every repo, republish</text>
+
+        <!-- Legend -->
+        <line x1="40" y1="540" x2="920" y2="540" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="556" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND · .GITHUB/WORKFLOWS/CI.YAML</text>
+        <rect x="40" y="572" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="72" y="582" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Workflow step</text>
+        <line x1="220" y1="580" x2="248" y2="580" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#process-arrow)"/>
+        <text x="256" y="582" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Hand-off</text>
+        <line x1="388" y1="580" x2="416" y2="580" stroke="#bf4520" stroke-width="1.4" marker-end="url(#process-arrow-accent)"/>
+        <text x="424" y="582" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Upload (master only)</text>
+      </svg>
