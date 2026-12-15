@@ -1,2 +1,2 @@
 cibuildwheel==4.3.5
-PyYAML==6.0.4
+PyYAML==6.0.5
