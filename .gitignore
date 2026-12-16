@@ -1,3 +1,6 @@
 sdist
 wheelhouse
 __pycache__/
+
+# desloppify
+.desloppify/

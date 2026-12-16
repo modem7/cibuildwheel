@@ -1,6 +1,6 @@
 # CIBuildWheel repository.
 
-[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/cibuildwheel)](CIBuildWheel) [![Build and upload wheels](https://github.com/modem7/cibuildwheel/actions/workflows/ci.yaml/badge.svg)](https://github.com/modem7/cibuildwheel/actions/workflows/ci.yaml)
+[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/cibuildwheel)](https://github.com/modem7/cibuildwheel) [![Build and upload wheels](https://github.com/modem7/cibuildwheel/actions/workflows/ci.yaml/badge.svg)](https://github.com/modem7/cibuildwheel/actions/workflows/ci.yaml)
 
 Recipes and continuous integration (CI) to build musllinux (Alpine) [wheels](https://pythonwheels.com/)
 for Python packages that don't provide them on [PyPI](https://pypi.org/). Built with
